@@ -1,0 +1,160 @@
+/* RESET */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #b3e5fc 0%, #e1f5fe 100%); /* azzurro chiaro */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+}
+
+/* SCENA RESPONSIVA */
+.stage { width: 100%; padding: 2rem; }
+#scene {
+  position: relative;
+  width: 90vw;
+  height: 65vw;
+  max-width: 640px;
+  max-height: 420px;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+
+/* TORTA */
+.cake {
+  position: absolute;
+  left: 50%;
+  bottom: 24%;
+  transform: translateX(-50%);
+  width: 55%;
+  height: 65%;
+}
+
+/* STRATI */
+.slice {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 90%;
+  height: 18%;
+  border-radius: 12px;
+  transform: translateX(-50%) translateY(200px);
+  opacity: 0;
+}
+.slice .cake-bread {
+  width: 100%; height: 100%; border-radius: 12px;
+  background: linear-gradient(180deg, #5d3526 0%, #3b2317 100%);
+}
+.slice-1 { bottom: 55%; z-index: 30; }
+.slice-2 { bottom: 35%; z-index: 40; }
+.slice-3 { bottom: 15%; z-index: 50; }
+
+.cream {
+  position: absolute;
+  left: 50%;
+  width: 95%;
+  height: 7%;
+  border-radius: 20px;
+  background: linear-gradient(180deg,#fff0e0,#fff7f0);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.06);
+  transform: translateX(-50%) translateY(200px);
+  opacity: 0;
+}
+.cream-1 { bottom: 47%; z-index: 35; }
+.cream-2 { bottom: 27%; z-index: 45; }
+
+.glaze {
+  position: absolute;
+  left: 50%;
+  bottom: 67%;
+  width: 95%;
+  height: 10%;
+  border-radius: 18px;
+  background: linear-gradient(180deg,#4c2a1e,#3a1f16);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.22);
+  transform: translateX(-50%) translateY(200px);
+  opacity: 0;
+  z-index: 60;
+}
+
+/* CANDELA */
+.candle {
+  position: absolute;
+  left: 50%;
+  bottom: 78%;
+  width: 3%;
+  height: 20%;
+  border-radius: 6px;
+  background: linear-gradient(180deg,#fff1f5,#ffd9e6);
+  transform: translateX(-50%) translateY(200px);
+  opacity: 0;
+  z-index: 80;
+}
+.wick { width: 2px; height: 12px; background: #222; margin: 2px auto; }
+.flame {
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%) scale(0.8);
+  width: 12px; height: 20px;
+  border-radius: 50% 50% 40% 40%;
+  background: radial-gradient(circle at 40% 30%, #ffd84d 0%, #ff7b3d 40%, #ff4b2b 100%);
+  opacity: 0;
+  animation: flame-flicker 600ms infinite;
+  box-shadow: 0 0 18px rgba(255,140,60,0.45);
+}
+
+/* SCRITTA */
+.greeting {
+  position: absolute;
+  left: 50%;
+  bottom: -6%;
+  transform: translateX(-50%);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #c2185b;
+  text-shadow: 0 2px 6px rgba(194, 24, 91, 0.12);
+  opacity: 0;
+}
+
+/* CORIANDOLI */
+#confetti-holder {
+  position: absolute; left:0; top:0; width:100%; height:100%;
+  pointer-events:none; z-index:200;
+}
+.confetti {
+  position: absolute;
+  width: 10px; height: 14px;
+  opacity: 0.95;
+  animation: confetti-fall linear forwards;
+}
+@keyframes confetti-fall {
+  0% { transform: translateY(-20vh) rotateZ(0deg); opacity: 1; }
+  100% { transform: translateY(120vh) rotateZ(720deg); opacity: 0.85; }
+}
+
+/* ANIMAZIONI */
+.hidden { visibility: hidden; }
+.drop-in { animation: dropIn 500ms cubic-bezier(.2,.9,.2,1) forwards; }
+.fade-up { animation: fadeUp 450ms cubic-bezier(.2,.9,.2,1) forwards; }
+.fade-in { animation: fadeIn 2s ease forwards; }
+
+@keyframes dropIn {
+  from { transform: translateX(-50%) translateY(200px); opacity: 0; }
+  to   { transform: translateX(-50%) translateY(0); opacity: 1; }
+}
+@keyframes fadeUp {
+  from { transform: translateX(-50%) translateY(20px); opacity: 0; }
+  to   { transform: translateX(-50%) translateY(0); opacity: 1; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes flame-flicker {
+  0% { transform: translateX(-50%) scale(0.85); opacity: 0.95; }
+  50% { transform: translateX(-50%) scale(1.05) translateY(-2px); opacity: 1; }
+  100% { transform: translateX(-50%) scale(0.9); opacity: 0.95; }
+}

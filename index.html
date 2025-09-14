@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Torta — Happy Birthday Fiorellino</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="stage">
+    <div id="scene">
+      <!-- STRATI DELLA TORTA -->
+      <div id="cake" class="cake" aria-hidden="true">
+        <div class="slice slice-1 hidden" id="slice1">
+          <div class="cake-bread"></div>
+        </div>
+        <div class="cream cream-1 hidden" id="cream1"></div>
+
+        <div class="slice slice-2 hidden" id="slice2">
+          <div class="cake-bread"></div>
+        </div>
+        <div class="cream cream-2 hidden" id="cream2"></div>
+
+        <div class="slice slice-3 hidden" id="slice3">
+          <div class="cake-bread"></div>
+        </div>
+
+        <div class="glaze hidden" id="glaze"></div>
+
+        <div class="candle hidden" id="candle">
+          <div class="wick"></div>
+          <div class="flame hidden" id="flame"></div>
+        </div>
+      </div>
+
+      <!-- SCRITTA SOTTO -->
+      <div id="greeting" class="greeting hidden">happy birthday fiorellino!</div>
+
+      <!-- AREA CORIANDOLI -->
+      <div id="confetti-holder"></div>
+    </div>
+  </main>
+  <audio id="backgroundMusic" src="tanti_auguri.mp3" autoplay loop></audio>
+  <script src="script.js"></script>
+</body>
+</html>
